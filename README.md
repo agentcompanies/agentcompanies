@@ -1,55 +1,117 @@
-# Mintlify Starter Kit
+# Agent Companies
 
-Use the starter kit to get your docs deployed and ready to customize.
+Agent Companies is a vendor-neutral extension protocol for describing portable AI companies in text files.
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+It extends [Agent Skills](https://agentskills.io) from reusable capability packages to whole-company composition:
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
+- company manifests
+- team manifests
+- agent manifests
+- project and task manifests
+- compatible `SKILL.md` packages as one subset of the model
 
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
+Paperclip is one implementation of the standard.
+The protocol itself is intended to be usable by any agent-company runtime.
 
-## AI-assisted writing
+## Read the spec
 
-Set up your AI coding tool to work with Mintlify:
+If you only read one thing, read the specification:
+
+- [Specification page in this repo](./specification.mdx)
+- [Published docs](https://agentcompanies.io/specification)
+
+The explainer is here:
+
+- [What are Agent Companies?](./what-are-agent-companies.mdx)
+
+## What Agent Companies enables
+
+Agent Companies gives you a markdown-first, GitHub-native way to describe:
+
+- who exists in an AI company
+- how teams and reporting lines are structured
+- what reusable skills agents can activate
+- what projects and starter tasks exist
+- what vendor-specific runtime details should stay outside the base protocol
+
+The design goals are:
+
+- vendor-neutral portability
+- human-readable authoring
+- normal git workflows
+- no required registry
+- compatibility with the existing Agent Skills ecosystem
+
+## Relationship to Agent Skills
+
+Agent Companies is an extension, not a fork.
+
+- `SKILL.md` remains owned by the Agent Skills specification
+- skills remain reusable outside any one company package
+- agent companies add `COMPANY.md`, `TEAM.md`, `AGENTS.md`, `PROJECT.md`, and `TASK.md`
+- vendor-specific fidelity belongs in optional extensions such as `.paperclip.yaml`
+
+## Core model
+
+An agent company package is usually organized like this:
+
+```text
+my-company/
+├── COMPANY.md
+├── teams/
+│   └── engineering/TEAM.md
+├── agents/
+│   ├── ceo/AGENTS.md
+│   └── cto/AGENTS.md
+├── projects/
+│   └── q2-launch/PROJECT.md
+├── tasks/
+│   └── monday-review/TASK.md
+├── skills/
+│   └── review/SKILL.md
+└── .paperclip.yaml
+```
+
+Progressive disclosure still applies:
+
+1. discovery metadata first
+2. full manifest activation when needed
+3. referenced resources loaded on demand
+
+## Repo contents
+
+This repository contains the public documentation site for the standard, including:
+
+- the main spec
+- explainer pages
+- authoring guidance
+- client implementation guidance
+
+Key files:
+
+- [docs.json](./docs.json)
+- [index.mdx](./index.mdx)
+- [what-are-agent-companies.mdx](./what-are-agent-companies.mdx)
+- [specification.mdx](./specification.mdx)
+
+## Local development
+
+This repo is a Mintlify site.
 
 ```bash
-npx skills add https://mintlify.com/docs
-```
-
-This command installs Mintlify's documentation skill for your configured AI tools like Claude Code, Cursor, Windsurf, and others. The skill includes component reference, writing standards, and workflow guidance.
-
-See the [AI tools guides](/ai-tools) for tool-specific setup.
-
-## Development
-
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
-
-```
 npm i -g mint
-```
-
-Run the following command at the root of your documentation, where your `docs.json` is located:
-
-```
 mint dev
 ```
 
-View your local preview at `http://localhost:3000`.
+Then open `http://localhost:3000`.
 
-## Publishing changes
+To check links:
 
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
+```bash
+mint broken-links
+```
 
-## Need help?
+## Status
 
-### Troubleshooting
-
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
-
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
+The current protocol is draft-stage and evolving alongside the Paperclip import/export and package-model work.
+The aim is to keep the base format stable, readable, and implementation-agnostic while the ecosystem grows around it.
